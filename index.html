@@ -5,251 +5,333 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Planilha Certa, organizador de planilhas</title>
 <meta name="description" content="Eu organizo sua planilha de vendas bagunçada e gero um relatório pronto. Sem instalar nada.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D6FE0'/%3E%3Crect x='14' y='10' width='36' height='44' rx='6' fill='%23ffffff'/%3E%3Cpath d='M14 24h36M14 38h36M28 24v30' stroke='%231D6FE0' stroke-width='4'/%3E%3Cpath d='m35 45 4 4 7-8' stroke='%23F5A623' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000814">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000814'/%3E%3Crect x='14' y='24' width='36' height='16' rx='8' fill='%231c6cff' transform='rotate(-8 32 32)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --roxo:#1D6FE0;
-    --preto:#10131A;
-    --claro:#F2F6FC;
-    --amarelo:#FFD43B;
-    --suave:#535A6B;
+    --meia-noite:#000814;
+    --superficie:#010d1e;
+    --superficie-alta:#001533;
+    --azul:#1c6cff;
+    --texto:#ffffff;
+    --suave:#a8b3c7;
+    --linha:#0d2247;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{overflow-x:hidden}
   body{
-    font-family:"Archivo",Helvetica,Arial,sans-serif;
-    background:var(--claro);color:var(--preto);
+    background:var(--meia-noite);color:var(--texto);
+    font-family:"Inter",system-ui,sans-serif;font-weight:100;
     font-size:19px;line-height:1.55;
   }
+  .pagina{max-width:980px;margin:0 auto;padding:0 24px calc(64px + env(safe-area-inset-bottom))}
+
+  /* topo */
   .topo{
-    background:var(--roxo);color:var(--claro);
-    padding:calc(20px + env(safe-area-inset-top)) 20px 72px;
-    border-bottom:3px solid var(--preto);
+    display:flex;align-items:center;gap:16px;
+    padding:calc(22px + env(safe-area-inset-top)) 0 0;
   }
-  .topo-dentro{max-width:980px;margin:0 auto}
   .marca{
-    display:flex;align-items:center;gap:12px;
-    font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:17px;
+    font-family:"Space Grotesk",sans-serif;font-weight:600;
+    text-transform:uppercase;letter-spacing:.04em;font-size:15px;
   }
-  .marca a{margin-left:auto;color:var(--claro);font-size:16px;font-weight:700}
   .quem-fez{
-    display:inline-flex;align-items:center;gap:11px;text-decoration:none;
-    text-transform:none;letter-spacing:0;font-weight:500;
-    padding:7px 16px 7px 7px;border-radius:999px;
-    background:rgba(255,255,255,.16);
-    transition:background .2s ease,transform .2s ease;
-    -webkit-tap-highlight-color:transparent;
+    margin-left:auto;display:inline-flex;align-items:center;gap:11px;
+    background:var(--superficie);color:var(--texto);border:none;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:300;
+    min-height:52px;padding:7px 18px 7px 7px;border-radius:9999px;
+    box-shadow:inset 1px 1px 2px rgba(255,255,255,.25), inset -1px -1px 2px rgba(0,0,0,.8);
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   }
-  .quem-fez b{font-weight:900}
   .quem-fez .avatar{
     display:flex;align-items:center;justify-content:center;flex:none;
     width:38px;height:38px;border-radius:50%;
-    background:var(--preto);color:var(--amarelo);
-    font-weight:900;font-size:15px;letter-spacing:.03em;
+    background:var(--azul);color:#ffffff;
+    font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;
   }
   .quem-fez:active{transform:scale(.97)}
-  .quem-fez:focus-visible{outline:4px solid var(--amarelo);outline-offset:3px}
-  @media (hover:hover){.quem-fez:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}}
-  h1{
-    font-weight:900;letter-spacing:-1px;
-    font-size:clamp(32px,6vw,48px);line-height:1.05;margin-top:36px;max-width:18ch;
-  }
-  h1 span{color:var(--amarelo)}
-  .promessa{margin-top:16px;font-size:20px;max-width:38ch;opacity:.95}
-  main{
-    max-width:980px;margin:-34px auto 0;position:relative;
-    padding:0 20px calc(56px + env(safe-area-inset-bottom));
-  }
-  .cartao{
-    background:#ffffff;border:2px solid var(--preto);border-radius:22px;
-    box-shadow:0 18px 40px rgba(29,111,224,.2);
-    padding:34px 28px;
-  }
-  .como{display:grid;grid-template-columns:1fr;gap:20px;margin-top:44px}
-  .como div{border:2px solid #D8E4F5;background:#ffffff;padding:24px;border-radius:18px}
-  .como b{display:block;font-size:34px;font-weight:900;color:var(--roxo);line-height:1}
-  .como h3{font-size:20px;text-transform:uppercase;margin:12px 0 8px}
-  .como p{color:var(--suave);font-size:18px}
-  @media (min-width:760px){.como{grid-template-columns:repeat(3,1fr)}}
-  .explicacao{margin:20px 0 8px;font-size:20px}
-  .passos{margin:22px 0 30px;padding-left:26px;font-size:19px}
-  .passos li{margin-bottom:8px}
+  .quem-fez:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
 
+  /* etiquetas coloridas flutuando */
+  .etiquetas{display:flex;flex-wrap:wrap;gap:14px;margin:72px 0 0}
+  .etiquetas span{
+    background:var(--cor);color:var(--meia-noite);
+    font-size:15px;font-weight:500;padding:7px 16px;border-radius:9999px;
+    transform:rotate(var(--giro));
+    box-shadow:0 0 24px color-mix(in srgb, var(--cor) 55%, transparent);
+  }
+
+  h1{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;
+    font-size:clamp(54px,10vw,124px);line-height:.92;letter-spacing:-.02em;
+    margin-top:36px;max-width:12ch;text-wrap:balance;
+  }
+  h1 span{color:var(--azul)}
+  .promessa{
+    margin-top:28px;font-size:22px;font-weight:100;line-height:1.5;
+    color:#dbe4f5;max-width:38ch;
+  }
+
+  /* área de escolher a planilha */
   .area{
-    border:3px dashed var(--roxo);background:#F7FAFF;border-radius:18px;
-    padding:44px 24px;text-align:center;
+    margin-top:56px;background:var(--superficie);border:1px dashed #1c3a6e;
+    border-radius:24px;padding:52px 28px;text-align:center;
+    box-shadow:inset 1px 1px 3px rgba(255,255,255,.14), inset -2px -2px 6px rgba(0,0,0,.9);
     transition:background .2s ease,border-color .2s ease;
   }
-  .area.arrastando{background:#E3EEFC;border-color:var(--preto)}
-  .area p{font-size:21px;font-weight:700;margin-bottom:22px}
+  .area.arrastando{background:var(--superficie-alta);border-color:var(--azul)}
+  .area p{font-size:22px;font-weight:300;margin-bottom:26px}
   .botao{
-    display:inline-block;min-height:72px;padding:20px 34px;border-radius:16px;
-    font-family:inherit;font-size:21px;font-weight:900;
-    background:var(--roxo);color:#ffffff;
-    border:2px solid var(--preto);
-    box-shadow:0 10px 24px rgba(29,111,224,.32);
-    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    display:inline-block;min-height:72px;padding:20px 38px;border-radius:9999px;
+    font-family:inherit;font-size:21px;font-weight:500;
+    background:var(--azul);color:#ffffff;border:none;cursor:pointer;
+    box-shadow:0 0 32px rgba(28,108,255,.45);
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
     transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
   }
-  .botao:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(29,111,224,.32)}
-  .botao:focus-visible{outline:4px solid var(--amarelo);outline-offset:3px}
-  @media (hover:hover){.botao:hover{background:#1859B8;transform:translateY(-2px);box-shadow:0 14px 30px rgba(29,111,224,.38)}}
+  .botao:active{transform:scale(.98)}
+  .botao:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+  @media (hover:hover){.botao:hover{background:#3d82ff;box-shadow:0 0 40px rgba(28,108,255,.6)}}
+  .ajuda{margin:20px auto 0;font-size:17px;font-weight:300;color:var(--suave);max-width:44ch}
   .exemplo{
-    display:block;margin:20px auto 0;background:none;border:none;cursor:pointer;
-    font-family:inherit;font-size:18px;font-weight:700;color:var(--roxo);
+    display:block;margin:14px auto 0;background:none;border:none;cursor:pointer;
+    font-family:inherit;font-size:18px;font-weight:300;color:var(--suave);
     text-decoration:underline;padding:12px;min-height:52px;
   }
-  .exemplo:focus-visible{outline:4px solid var(--amarelo);outline-offset:3px}
-  input[type=file]{display:none}
+  .exemplo:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+  input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .area:has(input[type=file]:focus-visible) .botao{outline:3px solid #ffffff;outline-offset:3px}
 
+  /* como funciona */
+  .como{display:grid;grid-template-columns:1fr;gap:16px;margin-top:64px}
+  @media (min-width:760px){.como{grid-template-columns:repeat(3,1fr)}}
+  .como div{
+    background:var(--superficie);border-radius:24px;padding:30px;
+    box-shadow:inset 1px 1px 3px rgba(255,255,255,.18), inset -2px -2px 6px rgba(0,0,0,.9);
+  }
+  .como b{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;
+    letter-spacing:.04em;color:var(--azul);
+  }
+  .como h3{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;
+    font-size:24px;margin:14px 0 10px;
+  }
+  .como p{color:var(--suave);font-weight:300;font-size:18px}
+
+  /* aviso de erro */
   .aviso{
-    display:none;margin-top:28px;padding:22px 24px;font-size:19px;border-radius:16px;
-    border:2px solid var(--preto);background:#FFF3CD;
+    display:none;margin-top:40px;padding:24px 26px;font-size:19px;font-weight:300;
+    border-radius:16px;background:#2a1f05;color:#ffe8b3;
   }
   .aviso.mostrar{display:block}
 
-  .resultado{display:none;margin-top:36px}
+  /* resultado */
+  .resultado{display:none;margin-top:64px}
   .resultado.mostrar{display:block}
   .resumo{
-    background:var(--preto);color:var(--claro);border-radius:20px;
-    padding:28px 26px;margin-bottom:28px;
+    background:var(--superficie-alta);border-radius:24px;padding:36px 32px;
+    box-shadow:inset 1px 1px 3px rgba(255,255,255,.2), inset -2px -2px 6px rgba(0,0,0,.9);
   }
-  .resumo .total{font-size:clamp(36px,8vw,54px);font-weight:900;line-height:1.1;color:var(--amarelo)}
-  .resumo p{margin-top:10px;font-size:19px}
-  h2{font-size:23px;text-transform:uppercase;margin:30px 0 14px}
-  table{border-collapse:collapse;width:100%;background:#ffffff}
-  th,td{border:1px solid #D8E4F5;padding:13px 15px;text-align:left;font-size:18px}
-  th{background:var(--roxo);color:#ffffff;text-transform:uppercase;font-size:15px;letter-spacing:.05em}
-  .baixar{margin-top:34px;text-align:center}
+  .resumo .rotulo{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--suave);
+  }
+  .resumo .total{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;
+    font-size:clamp(44px,9vw,76px);line-height:1.05;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;margin-top:10px;
+  }
+  .resumo p{margin-top:14px;color:var(--suave);font-weight:300}
+  h2{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;
+    text-transform:uppercase;letter-spacing:.04em;margin:44px 0 16px;
+  }
+  .tabela-rolavel{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    background:var(--superficie);border-radius:16px;
+    box-shadow:inset 1px 1px 3px rgba(255,255,255,.15), inset -2px -2px 6px rgba(0,0,0,.9);
+  }
+  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+  th,td{border-bottom:1px solid var(--linha);padding:14px 18px;text-align:left;font-size:18px;font-weight:300}
+  th{
+    font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:12px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--suave);
+  }
+  .baixar{margin-top:48px;text-align:center}
   .de-novo{
-    display:block;margin:18px auto 0;background:none;border:none;cursor:pointer;
-    font-family:inherit;font-size:18px;font-weight:700;color:var(--suave);
+    display:block;margin:16px auto 0;background:none;border:none;cursor:pointer;
+    font-family:inherit;font-size:18px;font-weight:300;color:var(--suave);
     text-decoration:underline;padding:12px;min-height:52px;
   }
+  .de-novo:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+
+  .assinatura{margin-top:80px;color:var(--suave);font-weight:300}
+
+  /* janela de quem fez */
   .fundo-janela{
-    position:fixed;inset:0;z-index:60;
-    background:rgba(16,19,26,.62);
-    display:flex;align-items:center;justify-content:center;
-    padding:20px;
+    position:fixed;inset:0;background:rgba(0,8,20,.82);
+    display:flex;align-items:center;justify-content:center;padding:24px;z-index:10;
   }
   .fundo-janela[hidden]{display:none}
   .janela{
-    position:relative;background:#ffffff;color:var(--preto);
-    max-width:520px;width:100%;border-radius:24px;
-    padding:38px 32px 34px;text-align:center;
-    box-shadow:0 30px 70px rgba(0,0,0,.4);
-    animation:subir .35s ease both;
+    background:var(--superficie);border-radius:24px;padding:40px 34px;
+    max-width:480px;width:100%;position:relative;
+    box-shadow:inset 1px 1px 3px rgba(255,255,255,.2), inset -2px -2px 6px rgba(0,0,0,.9);
+  }
+  .janela .fechar{
+    position:absolute;top:14px;right:14px;width:48px;height:48px;
+    background:none;border:none;color:var(--suave);font-size:28px;cursor:pointer;
   }
   .janela-avatar{
     display:flex;align-items:center;justify-content:center;
-    width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
-    background:var(--preto);color:var(--amarelo);
-    font-weight:900;font-size:28px;
+    width:64px;height:64px;border-radius:50%;
+    background:var(--azul);color:#ffffff;
+    font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:22px;
   }
-  .janela h2{font-size:30px;margin:0 0 16px;text-transform:none}
-  .janela p{margin-bottom:14px;color:var(--suave)}
-  .janela-botao{margin-top:12px;text-decoration:none}
-  .fechar{
-    position:absolute;top:14px;right:14px;
-    width:52px;height:52px;border-radius:50%;
-    border:2px solid var(--preto);background:var(--claro);
-    font-size:28px;line-height:1;cursor:pointer;
-    -webkit-tap-highlight-color:transparent;
+  .janela h2{
+    font-size:30px;text-transform:none;letter-spacing:-.01em;margin:20px 0 14px;
   }
-  .fechar:focus-visible{outline:4px solid var(--amarelo);outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){.janela{animation:none}}
-
-  /* entrada suave: cada bloco sobe aparecendo, um depois do outro */
-  @keyframes subir{
-    from{opacity:0;transform:translateY(26px)}
-    to{opacity:1;transform:translateY(0)}
-  }
-  .marca{animation:subir .55s ease both}
-  h1{animation:subir .55s .08s ease both}
-  .promessa{animation:subir .55s .16s ease both}
-  .cartao{animation:subir .6s .24s ease both}
-  .como div{animation:subir .55s ease both}
-  .como div:nth-child(2){animation-delay:.1s}
-  .como div:nth-child(3){animation-delay:.2s}
-
-  /* rede de pontos viva atrás do topo, igual ao linktree */
-  .topo{position:relative;overflow:hidden}
-  #rede{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-  .topo-dentro{position:relative;z-index:1}
-
-  /* área de envio pulsa de leve chamando o toque, e cresce ao arrastar */
-  @keyframes chamar{
-    0%,100%{border-color:var(--roxo)}
-    50%{border-color:#8FBCF5}
-  }
-  .area{animation:chamar 2.6s ease-in-out infinite}
-  .area.arrastando{animation:none;transform:scale(1.02)}
-  .area{transition:background .2s ease,border-color .2s ease,transform .2s ease}
-
-  /* resultado entra comemorando: sobe e o total pulsa uma vez */
-  .resultado.mostrar{animation:subir .5s ease both}
-  @keyframes comemorar{
-    0%{transform:scale(1)}
-    40%{transform:scale(1.12)}
-    100%{transform:scale(1)}
-  }
-  .resultado.mostrar .total{animation:comemorar .6s .25s ease both}
-
-  /* confete discreto ao organizar, roxo e amarelo */
-  .confete{
-    position:fixed;top:-14px;z-index:50;pointer-events:none;
-    width:10px;height:14px;border-radius:2px;
-    animation:cair linear forwards;
-  }
-  @keyframes cair{
-    to{transform:translateY(105vh) rotate(560deg);opacity:.9}
-  }
+  .janela p{color:var(--suave);font-weight:300;margin-bottom:14px}
+  .janela-botao{margin-top:12px;text-decoration:none;text-align:center}
 
   @media (prefers-reduced-motion:reduce){
-    .botao,.area{transition:none}
-    .marca,h1,.promessa,.cartao,.como div,.area,
-    .resultado.mostrar,.resultado.mostrar .total{animation:none}
+    *{transition:none !important;animation:none !important}
   }
+
+  /* animações iguais às do portfólio */
+  .revelar{
+    opacity:0;transform:translateY(36px) scale(.98);
+    transition:opacity .8s ease, transform .8s cubic-bezier(.34,1.56,.64,1);
+  }
+  .revelar.visivel{opacity:1;transform:none}
+  .como div,.botao{transition:transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease, background .2s ease}
+  @media (hover:hover){
+    .como div:hover{transform:translateY(-6px) scale(1.02)}
+    .botao:hover{transform:translateY(-3px) scale(1.03)}
+  }
+  .etiquetas span{animation:flutuar 5s ease-in-out infinite alternate}
+  .etiquetas span:nth-child(2){animation-duration:6.5s;animation-delay:.6s}
+  .etiquetas span:nth-child(3){animation-duration:5.6s;animation-delay:1.1s}
+  .etiquetas span:nth-child(4){animation-duration:7s;animation-delay:.3s}
+  .etiquetas span:nth-child(5){animation-duration:6s;animation-delay:1.5s}
+  @keyframes flutuar{
+    from{transform:rotate(var(--giro)) translateY(0)}
+    to{transform:rotate(calc(var(--giro) * -1)) translateY(-10px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .revelar{opacity:1;transform:none}
+    .etiquetas span{animation:none}
+  }
+
+
+  /* quem fez sem BT, fonte do Fale comigo */
+  .quem-fez{
+    font-family:"Inter",system-ui,sans-serif;font-size:14px;font-weight:500;
+    padding:14px 22px;min-height:52px;
+  }
+
+  /* promessa e área na fonte do Fale comigo */
+  .promessa,.area p{
+    font-family:"Inter",system-ui,sans-serif;font-weight:500;
+  }
+  .promessa{font-size:18px;line-height:1.6;color:#dbe4f5}
+  .area p{font-size:19px}
+
+  /* textos dos passos na fonte do Fale comigo */
+  .como p{
+    font-family:"Inter",system-ui,sans-serif;font-weight:500;
+    font-size:16px;line-height:1.6;color:#c3cede;
+  }
+
+  /* título: bagunçada treme torta, organizada entra alinhando */
+  .titulo-animado .palavra{
+    display:inline-block;opacity:0;transform:translateY(50px) rotate(4deg);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.34,1.56,.64,1);
+  }
+  .titulo-animado .palavra:nth-child(2){transition-delay:.12s}
+  .titulo-animado .palavra:nth-child(3){transition-delay:.24s}
+  .titulo-animado .palavra:nth-child(4){transition-delay:.42s}
+  .titulo-animado.visivel .palavra{opacity:1;transform:none}
+  .titulo-animado .baguncada{color:var(--suave)}
+  .titulo-animado.visivel .baguncada{animation:tremer 3.2s ease-in-out 1.2s infinite}
+  .titulo-animado .destaque{color:var(--azul)}
+  @keyframes tremer{
+    0%,100%{transform:rotate(0deg) translateY(0)}
+    8%{transform:rotate(-2.5deg) translateY(3px)}
+    16%{transform:rotate(2deg) translateY(-2px)}
+    24%{transform:rotate(-1.5deg) translateY(1px)}
+    32%{transform:rotate(0deg) translateY(0)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .titulo-animado .palavra{opacity:1;transform:none}
+    .titulo-animado.visivel .baguncada{animation:none}
+  }
+
+  /* exemplo antes e depois */
+  .antes-depois{margin-top:64px}
+  .antes-depois[hidden]{display:none}
+  .explicacao-exemplo{
+    font-family:"Inter",system-ui,sans-serif;font-weight:500;
+    font-size:17px;line-height:1.6;color:#c3cede;margin-bottom:20px;max-width:60ch;
+  }
+  .antes-depois tr.riscada td{color:#7d8aa5;text-decoration:line-through}
+  .antes-depois td .motivo{
+    display:block;text-decoration:none;color:#ffe08a;
+    font-size:15px;margin-top:4px;
+  }
+  .resultado{margin-top:24px}
 </style>
 </head>
 <body>
-<header class="topo">
-  <canvas id="rede" aria-hidden="true"></canvas>
-  <div class="topo-dentro">
-    <p class="marca">Planilha Certa
-      <button class="quem-fez" id="quem-fez" type="button">
-        <span class="avatar" aria-hidden="true">BT</span>
-        <span>Quem fez</span>
-      </button></p>
-    <h1>Sua planilha bagunçada, <span>organizada</span></h1>
-    <p class="promessa">Eu tiro o que está repetido e errado das suas vendas e devolvo o relatório pronto. Grátis, sem instalar nada, e sua planilha não sai do seu aparelho.</p>
+<div class="pagina">
+
+  <header class="topo">
+    <p class="marca">Planilha Certa</p>
+    <button class="quem-fez" id="quem-fez" type="button">Quem fez</button>
+  </header>
+
+  <div class="etiquetas" aria-hidden="true">
+    <span style="--cor:#ffb3d9;--giro:-8deg">vendas</span>
+    <span style="--cor:#a8e6a1;--giro:6deg">estoque</span>
+    <span style="--cor:#ffe08a;--giro:-4deg">fiado</span>
+    <span style="--cor:#9fd8ff;--giro:10deg">pedidos</span>
+    <span style="--cor:#d3b8ff;--giro:-11deg">relatório</span>
   </div>
-</header>
-<main>
-  <div class="cartao">
+
+  <h1 class="titulo-animado"><span class="palavra">Sua</span> <span class="palavra">planilha</span> <span class="palavra baguncada">bagunçada,</span> <span class="palavra destaque">organizada</span></h1>
+  <p class="promessa">Eu tiro o que está repetido e errado das suas vendas e devolvo o relatório pronto. Grátis, sem instalar nada, e sua planilha não sai do seu aparelho.</p>
 
   <div class="area" id="area">
     <p>Arraste sua planilha para cá<br>ou toque no botão</p>
     <label class="botao" for="arquivo">Escolher minha planilha</label>
-    <input type="file" id="arquivo" accept=".xlsx,.xls,.csv">
-    <button class="exemplo" id="exemplo" type="button">Não tenho planilha aqui, quero ver um exemplo</button>
-  </div>
+    <p class="ajuda" id="ajuda-arquivo">Arquivo do Excel ou CSV, com as colunas data, produto e valor na primeira linha.</p>
+    <input type="file" id="arquivo" accept=".xlsx,.xls,.csv" aria-describedby="ajuda-arquivo">
+    <button class="exemplo" id="exemplo" type="button">Ver um exemplo: uma mercearia bagunçada, antes e depois</button>
   </div>
 
   <section class="como" aria-label="Como funciona">
-    <div><b>1</b><h3>Escolha a planilha</h3><p>Toque no botão roxo e pegue o arquivo das suas vendas. Vale Excel e CSV.</p></div>
+    <div><b>1</b><h3>Escolha a planilha</h3><p>Toque no botão azul e pegue o arquivo das suas vendas. Vale Excel e CSV.</p></div>
     <div><b>2</b><h3>Veja o resultado</h3><p>Eu limpo as linhas repetidas e incompletas e mostro os totais aqui na tela.</p></div>
     <div><b>3</b><h3>Baixe o relatório</h3><p>Um arquivo pronto, com total por mês, total por produto e suas vendas limpas.</p></div>
   </section>
 
   <div class="aviso" id="aviso" role="alert"></div>
 
+
+  <section class="antes-depois" id="antes-depois" hidden aria-live="polite">
+    <h2>Olha a bagunça que entrou</h2>
+    <p class="explicacao-exemplo">Isso aqui é a planilha de uma mercearia, do jeito que ela chegou: nome escrito de qualquer jeito, preço com R$ e sem, venda repetida e linha faltando pedaço. O que tá riscado é o que eu tirei, e do lado eu conto o porquê.</p>
+    <div id="tabela-antes"></div>
+    <h2>E isso é o que saiu</h2>
+  </section>
+
   <section class="resultado" id="resultado" aria-live="polite">
     <div class="resumo">
-      <p>Total de vendas</p>
+      <p class="rotulo">Total de vendas</p>
       <p class="total" id="total"></p>
       <p id="resumo-texto"></p>
     </div>
@@ -265,6 +347,8 @@
     </div>
   </section>
 
+  <p class="assinatura">— Bruno Trindade</p>
+
   <div class="fundo-janela" id="fundo-janela" hidden>
     <div class="janela" role="dialog" aria-modal="true" aria-labelledby="janela-titulo">
       <button class="fechar" id="fechar-janela" type="button" aria-label="Fechar">×</button>
@@ -277,7 +361,7 @@
     </div>
   </div>
 
-</main>
+</div>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
@@ -292,6 +376,7 @@
   function mostrarAviso(texto) {
     aviso.textContent = texto;
     aviso.classList.add('mostrar');
+    aviso.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function esconderAviso() { aviso.classList.remove('mostrar'); }
 
@@ -357,11 +442,11 @@
            String(data.getMonth() + 1).padStart(2, '0') + '/' + data.getFullYear();
   }
   function montarTabela(titulos, linhas) {
-    var html = '<table><tr>' + titulos.map(function (t) { return '<th>' + t + '</th>'; }).join('') + '</tr>';
+    var html = '<div class="tabela-rolavel"><table><tr>' + titulos.map(function (t) { return '<th scope="col">' + t + '</th>'; }).join('') + '</tr>';
     linhas.forEach(function (linha) {
       html += '<tr>' + linha.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
     });
-    return html + '</table>';
+    return html + '</table></div>';
   }
 
   function mostrarResultado(boas, totalLinhas, descartadas) {
@@ -566,116 +651,140 @@
     area.scrollIntoView({ behavior: 'smooth' });
   });
 </script>
-<script>
-  // Rede de pontos atrás do topo, como agentes trocando mensagens.
-  (function () {
-    var canvas = document.getElementById('rede');
-    var ctx = canvas.getContext('2d');
-    var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pontos = [], pulsos = [], largura = 0, altura = 0, rodando = true;
-    var toque = { x: -9999, y: -9999 };
 
-    function montar() {
-      var caixa = canvas.parentElement.getBoundingClientRect();
-      largura = caixa.width; altura = caixa.height;
-      var escala = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = largura * escala;
-      canvas.height = altura * escala;
-      ctx.setTransform(escala, 0, 0, escala, 0, 0);
-      var total = largura < 600 ? 22 : 44;
-      pontos = [];
-      for (var i = 0; i < total; i++) {
-        pontos.push({
-          x: Math.random() * largura, y: Math.random() * altura,
-          vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35
-        });
-      }
-    }
-    function vizinhos(p) {
-      return pontos.filter(function (q) {
-        if (q === p) return false;
-        var dx = p.x - q.x, dy = p.y - q.y;
-        return dx * dx + dy * dy < 150 * 150;
-      });
-    }
-    function desenhar() {
-      ctx.clearRect(0, 0, largura, altura);
-      var i, j, p, q, dx, dy, dist;
-      for (i = 0; i < pontos.length; i++) {
-        p = pontos[i];
-        for (j = i + 1; j < pontos.length; j++) {
-          q = pontos[j];
-          dx = p.x - q.x; dy = p.y - q.y;
-          dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            ctx.strokeStyle = 'rgba(242,246,252,' + (0.3 * (1 - dist / 150)).toFixed(3) + ')';
-            ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+<script>
+  // Scroll trigger: cada bloco se revela quando chega na tela.
+  // Parallax leve: o topo anda um pouco mais devagar que o resto.
+  (function () {
+    var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var alvos = document.querySelectorAll('.como div, .cartao, section, .links a, .projeto, .habilidade');
+    if (!reduzido && 'IntersectionObserver' in window) {
+      var observador = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (entrada) {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('visivel');
+            observador.unobserve(entrada.target);
           }
-        }
-      }
-      for (i = 0; i < pontos.length; i++) {
-        p = pontos[i];
-        ctx.fillStyle = 'rgba(242,246,252,.85)';
-        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
-      }
-      for (i = pulsos.length - 1; i >= 0; i--) {
-        var pulso = pulsos[i];
-        pulso.t += .02;
-        if (pulso.t >= 1) {
-          var proximos = vizinhos(pulso.para);
-          if (proximos.length && Math.random() < .8) {
-            pulso.de = pulso.para;
-            pulso.para = proximos[Math.floor(Math.random() * proximos.length)];
-            pulso.t = 0;
-          } else { pulsos.splice(i, 1); continue; }
-        }
-        ctx.fillStyle = '#FFD43B';
-        ctx.beginPath();
-        ctx.arc(pulso.de.x + (pulso.para.x - pulso.de.x) * pulso.t,
-                pulso.de.y + (pulso.para.y - pulso.de.y) * pulso.t, 3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    function passo() {
-      if (!rodando) return;
-      pontos.forEach(function (p) {
-        var dx = toque.x - p.x, dy = toque.y - p.y;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 160 && dist > 1) { p.vx += (dx / dist) * .012; p.vy += (dy / dist) * .012; }
-        p.vx *= .985; p.vy *= .985;
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > largura) p.vx *= -1;
-        if (p.y < 0 || p.y > altura) p.vy *= -1;
-        p.x = Math.max(0, Math.min(largura, p.x));
-        p.y = Math.max(0, Math.min(altura, p.y));
+        });
+      }, { threshold: .18 });
+      alvos.forEach(function (alvo, indice) {
+        alvo.classList.add('revelar');
+        alvo.style.transitionDelay = (indice % 3) * .08 + 's';
+        observador.observe(alvo);
       });
-      if (pulsos.length < 6 && Math.random() < .05 && pontos.length) {
-        var origem = pontos[Math.floor(Math.random() * pontos.length)];
-        var destino = vizinhos(origem);
-        if (destino.length) pulsos.push({ de: origem, para: destino[Math.floor(Math.random() * destino.length)], t: 0 });
-      }
-      desenhar();
-      requestAnimationFrame(passo);
     }
-    function posicao(evento) {
-      var caixa = canvas.getBoundingClientRect();
-      var fonte = evento.touches ? evento.touches[0] : evento;
-      toque.x = fonte.clientX - caixa.left;
-      toque.y = fonte.clientY - caixa.top;
+    var topo = document.querySelector('.topo, header, .hero');
+    if (topo && !reduzido) {
+      var esperando = false;
+      window.addEventListener('scroll', function () {
+        if (esperando) return;
+        esperando = true;
+        requestAnimationFrame(function () {
+          var rolagem = window.scrollY;
+          if (rolagem < window.innerHeight) {
+            topo.style.backgroundPosition = 'center ' + (rolagem * .35) + 'px';
+          }
+          esperando = false;
+        });
+      }, { passive: true });
     }
-    canvas.parentElement.addEventListener('mousemove', posicao);
-    canvas.parentElement.addEventListener('touchmove', posicao, { passive: true });
-    canvas.parentElement.addEventListener('mouseleave', function () { toque.x = -9999; toque.y = -9999; });
-    new IntersectionObserver(function (entradas) {
-      var visivel = entradas[0].isIntersecting;
-      if (visivel && !rodando && !reduzido) { rodando = true; requestAnimationFrame(passo); }
-      if (!visivel) rodando = false;
-    }).observe(canvas);
-    montar();
-    if (reduzido) desenhar(); else requestAnimationFrame(passo);
-    window.addEventListener('resize', function () { montar(); if (reduzido) desenhar(); });
   })();
+</script>
+
+<script>
+  // animações iguais às do portfólio
+  (function () {
+    var alvos = document.querySelectorAll(
+      '.etiquetas, h1, .promessa, .area, .como div, .assinatura'
+    );
+    alvos.forEach(function (el) { el.classList.add('revelar'); });
+
+    // cascata entre irmãos
+    document.querySelectorAll('.como').forEach(function (pai) {
+      [...pai.children].forEach(function (filho, i) {
+        filho.style.transitionDelay = (i * 90) + 'ms';
+      });
+    });
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      alvos.forEach(function (el) { el.classList.add('visivel'); });
+      return;
+    }
+
+    // entra com elástico ao aparecer; reinicia se voltar pra cima e descer de novo
+    var vigia = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visivel');
+        } else if (entrada.boundingClientRect.top > 0) {
+          entrada.target.classList.remove('visivel');
+        }
+      });
+    }, { threshold: .15 });
+    alvos.forEach(function (el) { vigia.observe(el); });
+
+    // elástico ao continuar rolando no fim e no começo da página
+    var esticando = 0, voltando = null;
+    var pagina = document.querySelector('.pagina');
+    function esticar(delta) {
+      esticando = Math.max(-90, Math.min(90, esticando + delta));
+      pagina.style.transform = 'translateY(' + (-esticando) + 'px)';
+      clearTimeout(voltando);
+      voltando = setTimeout(function () {
+        pagina.style.transition = 'transform .7s cubic-bezier(.34,1.56,.64,1)';
+        pagina.style.transform = '';
+        esticando = 0;
+        setTimeout(function () { pagina.style.transition = ''; }, 720);
+      }, 90);
+    }
+    addEventListener('wheel', function (e) {
+      var noFim = innerHeight + scrollY >= document.body.scrollHeight - 2;
+      var noComeco = scrollY <= 0;
+      if ((noFim && e.deltaY > 0) || (noComeco && e.deltaY < 0)) esticar(e.deltaY * .25);
+    }, { passive: true });
+    var toqueY = null;
+    addEventListener('touchstart', function (e) { toqueY = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', function (e) {
+      if (toqueY === null) return;
+      var delta = toqueY - e.touches[0].clientY;
+      var noFim = innerHeight + scrollY >= document.body.scrollHeight - 2;
+      var noComeco = scrollY <= 0;
+      if ((noFim && delta > 0) || (noComeco && delta < 0)) esticar(delta * .4);
+      toqueY = e.touches[0].clientY;
+    }, { passive: true });
+  })();
+</script>
+
+<script>
+  // exemplo: mostra a bagunça que entrou, com o motivo de cada linha tirada
+  document.getElementById('exemplo').addEventListener('click', function () {
+    var linhas = [
+      ['05/01/2026', 'ARROZ 5KG', 'R$ 24,90', ''],
+      ['12/01/2026', 'feijão 1kg', '8,50', ''],
+      ['20/01/2026', 'Óleo de Soja', '7,99', ''],
+      ['05/01/2026', 'ARROZ 5KG', 'R$ 24,90', 'repetida: é a mesma venda da primeira linha'],
+      ['10/02/2026', 'Arroz 5kg', '25,90', ''],
+      ['15/02/2026', 'FEIJÃO 1KG', 'R$ 8,90', ''],
+      ['(sem data)', 'Açúcar 1kg', '4,79', 'sem data: não dá pra saber quando vendeu'],
+      ['28/02/2026', 'óleo de soja', '8,49', ''],
+      ['05/03/2026', 'Açúcar 1kg', '4,79', ''],
+      ['07/03/2026', '(sem produto)', '10,00', 'sem produto: não dá pra saber o que vendeu'],
+      ['09/03/2026', 'Café 500g', 'abc', 'preço escrito errado: "abc" não é número']
+    ];
+    var html = '<div class="tabela-rolavel"><table><tr>' +
+      '<th scope="col">Data</th><th scope="col">Produto</th><th scope="col">Valor</th></tr>';
+    linhas.forEach(function (linha) {
+      var riscada = linha[3] ? ' class="riscada"' : '';
+      html += '<tr' + riscada + '><td>' + linha[0] + '</td><td>' + linha[1] +
+        (linha[3] ? '<span class="motivo">tirei: ' + linha[3] + '</span>' : '') +
+        '</td><td>' + linha[2] + '</td></tr>';
+    });
+    html += '</table></div>';
+    document.getElementById('tabela-antes').innerHTML = html;
+    var bloco = document.getElementById('antes-depois');
+    bloco.hidden = false;
+    setTimeout(function () { bloco.scrollIntoView({ behavior: 'smooth' }); }, 60);
+  });
 </script>
 </body>
 </html>
